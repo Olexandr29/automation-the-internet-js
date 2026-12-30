@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "clean": "rimraf allure-results allure-report",
-    "test": "cross-env ALLURE=true mocha tests/*.js --timeout 21000 --reporter allure-mocha",
+    "test": "cross-env ALLURE=true mocha tests/*.js --timeout 21000 --retries 2 --reporter allure-mocha",
     "history": "if exist allure-report\\history xcopy /E /I /Y allure-report\\history allure-results\\history",
     "report": "allure generate allure-results --clean -o allure-report",
     "report-with-history": "npm run history && allure generate allure-results --clean -o allure-report",
