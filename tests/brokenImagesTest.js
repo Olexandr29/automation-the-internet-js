@@ -26,12 +26,10 @@ afterEach(async function() {
     await closeDriver(driver, this.currentTest);
 });
 
-it.only("TC36 - Verify page content", async function() {
+it("TC36 - Verify page content", async function() {
     assert.strictEqual(await driver.getCurrentUrl(), BrokenImagesData.URL, `The URL is not ${BrokenImagesData.URL}`);
     assert.strictEqual(await brokenImagesPage.isBrokenImagesPageLoaded(), true, "The document.readyState is not complete");
-    assert.strictEqual(await brokenImagesPage.isHeaderDisplayed(), false, `The ${BrokenImagesData.HEADER} header is not displayed`);
-        // assert.strictEqual(await brokenImagesPage.isHeaderDisplayed(), true, `The ${BrokenImagesData.HEADER} header is not displayed`);
-
+    assert.strictEqual(await brokenImagesPage.isHeaderDisplayed(), true, `The ${BrokenImagesData.HEADER} header is not displayed`);
     assert.strictEqual(await brokenImagesPage.getImagesAmount(), BrokenImagesData.IMG_AMOUNT, `The amount of 'img' files are not equal ${BrokenImagesData.IMG_AMOUNT}`);
     await verifyFooter(brokenImagesPage.footer);
 });
