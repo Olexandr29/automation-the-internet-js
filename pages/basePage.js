@@ -56,6 +56,11 @@ class BasePage{
         return await element.getText();
     }
 
+    async getAmount(locator) {
+        const elements = await this.findElements(locator);
+        return elements.length;
+    }
+
     async getAttributeValue(locator) {
         const webElement = await this.find(locator);
         return await webElement.getAttribute("value")
@@ -149,6 +154,24 @@ class BasePage{
         await this.isElementDisplayed(locator) && 
         (await this.getText(locator) === expectedResult)
         ); 
+    }
+
+    async getPseudoElementContent(locator, pseudo_element) {
+        const element = await this.find(locator);
+        let content = await this.driver.executeScript(
+                `
+                        return window.getComputedStyle(
+                        arguments[0], arguments[1]
+                        ).content;
+                        `,
+                element,
+                pseudo_element
+        );
+        if (content !== null && content.startsWith('"')
+                && content.endsWith('"')) {
+            content = content.substring(1, content.length - 1);
+        }
+        return content;
     }
 
     
