@@ -11,7 +11,9 @@ const JavaScriptAlertsData = {
     ALERT_BTN_TITLE : "Click for JS Alert",
     CONFIRM_BTN_TITLE : "Click for JS Confirm",
     PROMPT_BTN_TITLE : "Click for JS Prompt",
-    HEADING_H4 : "Result:"
+    HEADING_H4 : "Result:",
+    ALERT_POPUP_TEXT : "I am a JS Alert",
+    ALERT_RESULT : "You successfully clicked an alert"
 
 
 

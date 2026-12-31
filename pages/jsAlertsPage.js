@@ -1,6 +1,6 @@
 const BasePage = require("./basePage");
 const FooterComponent = require("./components/footerComponent");
-const { By } = require('selenium-webdriver');
+const { By, WebDriver, until } = require('selenium-webdriver');
 
 class JavaScriptAlertsPage extends BasePage {
     constructor(driver) {
@@ -76,6 +76,18 @@ class JavaScriptAlertsPage extends BasePage {
         return expectedHeaderText.equals(after);
     }
 
+    async clickOnAlertButton() {
+        return await this.click(this.locators.alertBtn, "Click on Alert button");
+    }
+
+    async waitUntilPopupAppears() {
+        const alert = await this.driver.wait(until.alertIsPresent(), 2000);
+        return alert;
+    }
+
+    async getResultMsg() {
+        return await this.getText(this.locators.headingH4);
+    }
 
 
 }
