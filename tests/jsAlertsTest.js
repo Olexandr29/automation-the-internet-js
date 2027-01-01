@@ -76,16 +76,16 @@ it("TC50 - Verify JS Prompt", async function() {
     const prompt = await driver.switchTo().alert();
     assert.strictEqual(await prompt.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
 
-    prompt.sendKeys(JavaScriptAlertsData.INPUT_TEXT_MIXED_CASE);
+    await prompt.sendKeys(JavaScriptAlertsData.INPUT_TEXT_MIXED_CASE);
 
-    prompt.accept();
+    await prompt.accept();
     assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.PROMPT_RESULT_PART1+JavaScriptAlertsData.INPUT_TEXT_MIXED_CASE, "The prompt result message is wrong");
 
     await javaScriptAlertsPage.clickOnPromptButton();
     await javaScriptAlertsPage.waitUntilPopupAppears();
     assert.strictEqual(await prompt.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
 
-    prompt.dismiss();
+    await prompt.dismiss();
     assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.PROMPT_RESULT_NULL, "The prompt result message is wrong");
 });
 

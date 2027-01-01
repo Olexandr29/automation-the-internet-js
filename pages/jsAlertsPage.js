@@ -16,7 +16,8 @@ class JavaScriptAlertsPage extends BasePage {
         alertBtn: By.xpath("//button[text()='Click for JS Alert']"),
         confirmBtn: By.xpath("//button[text()='Click for JS Confirm']"),
         promptBtn: By.xpath("//button[text()='Click for JS Prompt']"),
-        headingH4: By.tagName("h4")
+        headingH4: By.tagName("h4"),
+        resultMsg: By.xpath("//p[@id='result']")
     };
 }
 
@@ -91,7 +92,7 @@ class JavaScriptAlertsPage extends BasePage {
     }
 
     async getResultMsg() {
-        return await this.getText(this.locators.headingH4);
+        return await this.getText(this.locators.resultMsg);
     }
 
 
