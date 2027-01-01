@@ -11,34 +11,53 @@ const {allure} = require('allure-mocha/runtime');
 const jsonAssertion = require('soft-assert');
 const BrokenImagesData = require('../testData/brokenImagesData');
 
-describe.only(" JavaScript Alert test suite", function() {
+describe(" JavaScript Alert test suite", function() {
     let driver;
     let homePage;
     /**@type {JavaScriptAlertsPage} */
     let javaScriptAlertsPage;
 
 beforeEach(async function() {
+    // console.log("BEFORE driver = await createDriver();");
     driver = await createDriver();
+    // console.log("AFTER driver = await createDriver();");
+
+    // console.log("BEFORE homePage = new HomePage(driver);");
     homePage = new HomePage(driver);
+    // console.log("AFTER homePage = new HomePage(driver);");
+
+    // console.log("BEFORE javaScriptAlertsPage = await homePage.openJavaScriptAlertsPage();");
     javaScriptAlertsPage = await homePage.openJavaScriptAlertsPage();
-console.log("javaScriptAlertsPage:", javaScriptAlertsPage);
-console.log("waitUntilPopupAppears:", javaScriptAlertsPage?.waitUntilPopupAppears);
+    // console.log("AFTER javaScriptAlertsPage = await homePage.openJavaScriptAlertsPage();");
+
+// console.log("javaScriptAlertsPage:", javaScriptAlertsPage);
+// console.log("waitUntilPopupAppears:", javaScriptAlertsPage?.waitUntilPopupAppears);
 });
 
 afterEach(async function() {
-    console.log("Current test:", this.currentTest);
-console.log("Test state:", this.currentTest?.state);
-console.log("Test title:", this.currentTest?.title);
+// console.log("Current test:", this.currentTest);
+// console.log("Test state:", this.currentTest?.state);
+// console.log("Test title:", this.currentTest?.title);
     await closeDriver(driver, this.currentTest);
 });
 
-it("TC47 - Verify JavaScript Alerts initial page content", async function() {
+it.only("TC47 - Verify JavaScript Alerts initial page content", async function() {
     assert.strictEqual(await driver.getCurrentUrl(), JavaScriptAlertsData.URL, "The URL is wrong");
     assert.strictEqual(await javaScriptAlertsPage.isSpecificPageLoaded(), true, "The page is not completely loaded");
     
-    // assert.strictEqual(await javaScriptAlertsPage.isCorrectHeaderDisplayed(JavaScriptAlertsData.HEADER), true, "The header is not correctly displayed");
-    // assert.strictEqual(await javaScriptAlertsPage.isHeaderLinkCorrect(JavaScriptAlertsData.HEADER_BEFORE_PART, BASE_URL), true, "The header link is not correct");
-    // assert.strictEqual(await javaScriptAlertsPage.isHeaderTextCorrect(JavaScriptAlertsData.HEADER_AFTER_PART), true, "The header text is not correct");
+const headers = await driver.findElements(javaScriptAlertsPage.locators.header);
+
+console.log("Headers amount:", headers.length);
+
+for (const header of headers) {
+    console.log("Displayed:", await header.isDisplayed());
+    console.log("Text:", await header.getText());
+    console.log("HTML:", await header.getAttribute("outerHTML"));
+}
+
+    assert.strictEqual(await javaScriptAlertsPage.isCorrectHeaderDisplayed(JavaScriptAlertsData.HEADER), true, "The header is not correctly displayed");
+    assert.strictEqual(await javaScriptAlertsPage.isHeaderLinkCorrect(JavaScriptAlertsData.HEADER_BEFORE_PART, BASE_URL), true, "The header link is not correct");
+    assert.strictEqual(await javaScriptAlertsPage.isHeaderTextCorrect(JavaScriptAlertsData.HEADER_AFTER_PART), true, "The header text is not correct");
     
     assert.strictEqual(await javaScriptAlertsPage.isH3headingDisplayed(JavaScriptAlertsData.HEADING_H3), true, `The page H3 heading '${JavaScriptAlertsData.HEADING_H3}' is not displayed`);
     assert.strictEqual(await javaScriptAlertsPage.isParagraphDisplayed(JavaScriptAlertsData.PARAGRAPH), true, "The content of the paragraph is not correct");
@@ -81,7 +100,7 @@ it("TC50 - Verify JS Prompt", async function() {
     await javaScriptAlertsPage.clickOnPromptButton();
     await javaScriptAlertsPage.waitUntilPopupAppears();
     const prompt = await driver.switchTo().alert();
-    assert.strictEqual(await confirm.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
+    assert.strictEqual(await prompt.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
 
     prompt.sendKeys(JavaScriptAlertsData.INPUT_TEXT_MIXED_CASE);
 
@@ -90,14 +109,10 @@ it("TC50 - Verify JS Prompt", async function() {
 
     await javaScriptAlertsPage.clickOnPromptButton();
     await javaScriptAlertsPage.waitUntilPopupAppears();
-    assert.strictEqual(await confirm.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
+    assert.strictEqual(await prompt.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
 
     prompt.dismiss();
     assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.PROMPT_RESULT_NULL, "The prompt result message is wrong");
-
-
-
-
 });
 
 

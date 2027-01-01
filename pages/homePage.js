@@ -52,8 +52,12 @@ class HomePage extends BasePage {
     }
 
     async openJavaScriptAlertsPage() {
+        // console.log("1. Before click");
         await this.click(this.locators.jsAlertsLink)
-        return new JavaScriptAlertsPage(this.driver)
+        // console.log("2. After click");
+        const page = new JavaScriptAlertsPage(this.driver)
+        // console.log("3. After creating JavaScriptAlertsPage");
+        return page;
     }
 
 }
