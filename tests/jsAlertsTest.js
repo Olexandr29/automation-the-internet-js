@@ -5,56 +5,30 @@ const JavaScriptAlertsData = require('../testData/jsAlertsData');
 const assert = require('assert');
 const { verifyFooter } = require('../tests/helpers/footerAssertions');
 const {BASE_URL} = require('../config/testConfig');
-const BrokenImagesPage = require('../pages/brokenImagesPage');
 const Reporter = require('../utils/reporter');
 const {allure} = require('allure-mocha/runtime');
 const jsonAssertion = require('soft-assert');
-const BrokenImagesData = require('../testData/brokenImagesData');
 
-describe(" JavaScript Alert test suite", function() {
+describe.only(" JavaScript Alert test suite", function() {
     let driver;
     let homePage;
     /**@type {JavaScriptAlertsPage} */
     let javaScriptAlertsPage;
 
 beforeEach(async function() {
-    // console.log("BEFORE driver = await createDriver();");
     driver = await createDriver();
-    // console.log("AFTER driver = await createDriver();");
-
-    // console.log("BEFORE homePage = new HomePage(driver);");
     homePage = new HomePage(driver);
-    // console.log("AFTER homePage = new HomePage(driver);");
-
-    // console.log("BEFORE javaScriptAlertsPage = await homePage.openJavaScriptAlertsPage();");
     javaScriptAlertsPage = await homePage.openJavaScriptAlertsPage();
-    // console.log("AFTER javaScriptAlertsPage = await homePage.openJavaScriptAlertsPage();");
-
-// console.log("javaScriptAlertsPage:", javaScriptAlertsPage);
-// console.log("waitUntilPopupAppears:", javaScriptAlertsPage?.waitUntilPopupAppears);
 });
 
 afterEach(async function() {
-// console.log("Current test:", this.currentTest);
-// console.log("Test state:", this.currentTest?.state);
-// console.log("Test title:", this.currentTest?.title);
     await closeDriver(driver, this.currentTest);
 });
 
-it.only("TC47 - Verify JavaScript Alerts initial page content", async function() {
+it("TC47 - Verify JavaScript Alerts initial page content", async function() {
     assert.strictEqual(await driver.getCurrentUrl(), JavaScriptAlertsData.URL, "The URL is wrong");
     assert.strictEqual(await javaScriptAlertsPage.isSpecificPageLoaded(), true, "The page is not completely loaded");
     
-const headers = await driver.findElements(javaScriptAlertsPage.locators.header);
-
-console.log("Headers amount:", headers.length);
-
-for (const header of headers) {
-    console.log("Displayed:", await header.isDisplayed());
-    console.log("Text:", await header.getText());
-    console.log("HTML:", await header.getAttribute("outerHTML"));
-}
-
     assert.strictEqual(await javaScriptAlertsPage.isCorrectHeaderDisplayed(JavaScriptAlertsData.HEADER), true, "The header is not correctly displayed");
     assert.strictEqual(await javaScriptAlertsPage.isHeaderLinkCorrect(JavaScriptAlertsData.HEADER_BEFORE_PART, BASE_URL), true, "The header link is not correct");
     assert.strictEqual(await javaScriptAlertsPage.isHeaderTextCorrect(JavaScriptAlertsData.HEADER_AFTER_PART), true, "The header text is not correct");
