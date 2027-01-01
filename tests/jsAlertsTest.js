@@ -5,8 +5,13 @@ const JavaScriptAlertsData = require('../testData/jsAlertsData');
 const assert = require('assert');
 const { verifyFooter } = require('../tests/helpers/footerAssertions');
 const {BASE_URL} = require('../config/testConfig');
+const BrokenImagesPage = require('../pages/brokenImagesPage');
+const Reporter = require('../utils/reporter');
+const {allure} = require('allure-mocha/runtime');
+const jsonAssertion = require('soft-assert');
+const BrokenImagesData = require('../testData/brokenImagesData');
 
-describe(" JavaScript Alert test suite", function() {
+describe.only(" JavaScript Alert test suite", function() {
     let driver;
     let homePage;
     /**@type {JavaScriptAlertsPage} */
@@ -45,14 +50,56 @@ it("TC47 - Verify JavaScript Alerts initial page content", async function() {
     await verifyFooter(javaScriptAlertsPage.footer);
 });
 
-it.only("TC48 - Verify JS Alert", async function() {
+it("TC48 - Verify JS Alert", async function() {
     await javaScriptAlertsPage.clickOnAlertButton();
     await javaScriptAlertsPage.waitUntilPopupAppears();
-    let alert = await driver.switchTo().alert();
+    const alert = await driver.switchTo().alert();
     assert.strictEqual(await alert.getText(), JavaScriptAlertsData.ALERT_POPUP_TEXT, "The alert pop-up text is wrong");
 
     await alert.accept();
         assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.ALERT_RESULT, "The alert result message is wrong");
 });
+
+it("TC49 - Verify JS Confirm", async function() {
+    await javaScriptAlertsPage.clickOnConfirmtButton();
+    await javaScriptAlertsPage.waitUntilPopupAppears();
+    const confirm = await driver.switchTo().alert();
+    assert.strictEqual(await confirm.getText(), JavaScriptAlertsData.CONFIRM_POPUP_TEXT, "The confirm pop-up text is wrong");
+
+    await confirm.accept();
+    assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.CONFIRM_POSITIVE_RESULT, "The confirm ok result message is wrong");
+
+    await javaScriptAlertsPage.clickOnConfirmtButton();
+    await javaScriptAlertsPage.waitUntilPopupAppears();
+    assert.strictEqual(await confirm.getText(), JavaScriptAlertsData.CONFIRM_POPUP_TEXT, "The confirm pop-up text is wrong");
+
+    await confirm.dismiss();
+    assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.CONFIRM_NEGATIVE_RESULT, "The confirm Cancel result message is wrong");
+});
+
+it("TC50 - Verify JS Prompt", async function() {
+    await javaScriptAlertsPage.clickOnPromptButton();
+    await javaScriptAlertsPage.waitUntilPopupAppears();
+    const prompt = await driver.switchTo().alert();
+    assert.strictEqual(await confirm.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
+
+    prompt.sendKeys(JavaScriptAlertsData.INPUT_TEXT_MIXED_CASE);
+
+    prompt.accept();
+    assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.PROMPT_RESULT_PART1+JavaScriptAlertsData.INPUT_TEXT_MIXED_CASE, "The prompt result message is wrong");
+
+    await javaScriptAlertsPage.clickOnPromptButton();
+    await javaScriptAlertsPage.waitUntilPopupAppears();
+    assert.strictEqual(await confirm.getText(), JavaScriptAlertsData.PROMPT_POPUP_TEXT, "The prompt pop-up text is wrong");
+
+    prompt.dismiss();
+    assert.strictEqual(await javaScriptAlertsPage.getResultMsg(), JavaScriptAlertsData.PROMPT_RESULT_NULL, "The prompt result message is wrong");
+
+
+
+
+});
+
+
 
 });

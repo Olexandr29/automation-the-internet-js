@@ -13,7 +13,14 @@ const JavaScriptAlertsData = {
     PROMPT_BTN_TITLE : "Click for JS Prompt",
     HEADING_H4 : "Result:",
     ALERT_POPUP_TEXT : "I am a JS Alert",
-    ALERT_RESULT : "You successfully clicked an alert"
+    CONFIRM_POPUP_TEXT : "I am a JS Confirm",
+    PROMPT_POPUP_TEXT : "I am a JS prompt",
+    ALERT_RESULT : "You successfully clicked an alert",
+    CONFIRM_POSITIVE_RESULT : "You clicked: Ok",
+    CONFIRM_NEGATIVE_RESULT : "You clicked: Cancel",
+    INPUT_TEXT_MIXED_CASE : "Hello",
+    PROMPT_RESULT_PART1 : "You entered: ",
+    PROMPT_RESULT_NULL : "You entered: null"
 
 
 

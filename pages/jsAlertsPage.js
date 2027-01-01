@@ -80,6 +80,15 @@ class JavaScriptAlertsPage extends BasePage {
         return await this.click(this.locators.alertBtn, "Click on Alert button");
     }
 
+    async clickOnConfirmtButton() {
+        return await this.click(this.locators.confirmBtn, "Click on Confirm button");
+    }
+
+    async clickOnPromptButton() {
+        return await this.click(this.locators.promptBtn, "Click on Prompt button");
+    }
+
+
     async waitUntilPopupAppears() {
         const alert = await this.driver.wait(until.alertIsPresent(), 2000);
         return alert;
