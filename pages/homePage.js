@@ -4,7 +4,8 @@ const BasePage = require('../pages/basePage');
 const DropdownPage = require('../pages/dropdownPage');
 const CheckboxPage = require('../pages/checkboxPage')
 const BrokenImagesPage = require('./brokenImagesPage');
-const DynamicControlsPage = require('./dynamicControlsPage')
+const DynamicControlsPage = require('./dynamicControlsPage');
+const JavaScriptAlertsPage = require("./jsAlertsPage");
 
 class HomePage extends BasePage {
 
@@ -15,7 +16,8 @@ class HomePage extends BasePage {
         dropdownPageLink: By.linkText("Dropdown"),
         checkboxPageLink: By.linkText("Checkboxes"),
         brokenImagesPageLink: By.linkText("Broken Images"),
-        dynamicControlsLink : By.linkText("Dynamic Controls")
+        dynamicControlsLink : By.linkText("Dynamic Controls"),
+        jsAlertsLink : By.linkText("JavaScript Alerts")
     }
 
     }
@@ -47,6 +49,15 @@ class HomePage extends BasePage {
     async openDynamicControlsPage() {
         await this.click(this.locators.dynamicControlsLink);
         return new DynamicControlsPage(this.driver)
+    }
+
+    async openJavaScriptAlertsPage() {
+        // console.log("1. Before click");
+        await this.click(this.locators.jsAlertsLink)
+        // console.log("2. After click");
+        const page = new JavaScriptAlertsPage(this.driver)
+        // console.log("3. After creating JavaScriptAlertsPage");
+        return page;
     }
 
 }
